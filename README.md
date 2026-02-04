@@ -73,4 +73,5 @@ Essa decisão foi tomada de forma consciente, considerando que:
 
 ## 👁️ Visualizar
 
+https://daniel-dev-fullstack.github.io/Fx-Convert/
 
