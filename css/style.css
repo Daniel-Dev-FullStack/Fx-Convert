@@ -1,0 +1,325 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: #e2e8f0;
+  background: linear-gradient(145deg, #0f172a, #1e293b, #0f172a);
+}
+
+/* TIRAR SETAS DO INPUT TYPE NUMBER */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* BACKGROUNND */
+.bg-textura {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(99, 102, 241, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(16, 185, 129, 0.06),
+      transparent 50%
+    );
+  pointer-events: none;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background:
+    linear-gradient(#fff 1px, transparent 1px),
+    linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* CLASSES DE PÁGINAÇÃO */
+
+.pagina {
+  display: none;
+}
+
+.pagina-ativo {
+  display: block;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.container {
+  position: relative;
+  max-width: 520px;
+  margin: auto;
+  padding: 24px 16px 40px;
+}
+
+/* CABEÇALHO */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  background: linear-gradient(135deg, #a5b4fc, #34d399);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ABAS */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(30, 41, 59, 0.8);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.ativo {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+}
+
+/* PÁGINA CONVERSOR */
+
+/* INPUTS */
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.9),
+    rgba(15, 23, 42, 0.95)
+  );
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.card label {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.atual {
+  font-size: 18px;
+  color: #64748b;
+}
+
+input,
+select {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #f1f5f9;
+}
+
+/* BOTÃO INVERTER */
+.inverter {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.inverter button {
+  width: 40px;
+  cursor: pointer;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.2);
+  border: none;
+  color: #a5b4fc;
+  font-size: 18px;
+}
+
+/* RESULTADO */
+.resultado {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 185, 129, 0.12),
+    rgba(15, 23, 42, 0.9)
+  );
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.resultado-label {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.resultado-value {
+  display: block;
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #34d399, #6ee7b7);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resultado-desc {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* AÇÕES */
+.acoes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.salvar-historico {
+  flex: 1;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  color: white;
+  padding: 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* PÁGINA HISTÓRICO */
+
+.historico-conversoes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.conversao {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+/* CARD DO REGISTRO */
+.registro-conversao {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+
+  padding: 14px 16px;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  align-items: center;
+}
+
+/* VALORES DA CONVERSÃO */
+.valores-conversao {
+  grid-column: 1 / 2;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.valores-conversao .origem,
+.valores-conversao .destino {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.valores-conversao abbr {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.7;
+  text-decoration: none;
+  cursor: default;
+}
+
+.valores-conversao data {
+  font-size: 1.05rem;
+}
+
+.data-conversao {
+  grid-column: 1 / 2;
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+
+.deletar-conversao {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+
+  background: transparent;
+  border: none;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ff6b6b;
+
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.deletar-conversao:hover {
+  background-color: rgba(255, 107, 107, 0.12);
+}
+
+/* RODAPÉ */
+footer {
+  text-align: center;
+  font-size: 10.5px;
+  color: #334155;
+  border-top: 1px solid rgba(100, 116, 139, 0.1);
+  padding-top: 16px;
+}

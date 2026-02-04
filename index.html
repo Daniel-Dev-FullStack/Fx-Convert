@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FX Convert</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-textura"></div>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1>FX Convert</h1>
+      <p>Conversão de moedas em tempo real</p>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button type="button" data-pagina="conversor" class="tab"><i class="fa-solid fa-arrows-left-right"></i> Conversor</button>
+      <button type="button" data-pagina="historico" class="tab"><i class="fa-solid fa-clock"></i> Histórico</button>
+    </div>
+
+    <!-- PÁGINA CONVERSOR -->
+    <section id="conversor" class="pagina pagina-ativo ">
+
+      <!-- CARD CONVERSOR -->
+      <section class="card">
+
+        <label>Valor</label>
+
+        <div class="input-row">
+          <span class="atual">USD</span>
+          <input class="valor-solicitado" type="number" placeholder="100.00" />
+        </div>
+
+        <label>De (Origem)</label>
+        <select class="moeda-origem moedas">
+          <!-- GERADOS DINÂMICAMENTE-->
+        </select>
+
+        <div class="inverter">
+          <button type="button">⇅</button>
+        </div>
+
+        <label>Para (Destino)</label>
+        <select class="moeda-destino moedas">
+          <!-- GERADOS DINÂMICAMENTE -->
+        </select>
+
+      </section>
+
+      <!-- RESULTADO -->
+      <section class="resultado">
+        <span class="resultado-label">Resultado</span>
+        <span class="resultado-value">0.00</span>
+        <span class="resultado-desc">🇺🇸 Dólar Americano</span>
+      </section>
+
+      <!-- AÇÕES -->
+      <div class="acoes">
+        <button class="salvar-historico"><i class="fa-solid fa-floppy-disk"></i> Salvar no Histórico</button>
+      </div>
+
+    </section>
+
+    <!-- PÁGINA HISTÓRICO -->
+     <section id="historico" class="pagina">
+
+      <section class="card">
+
+        <ul class="historico-conversoes">
+         <!-- GERADOS DINÂMICAMENTE -->
+        </ul>
+
+      </section>
+
+     </section>
+  
+
+    <!-- FOOTER -->
+    <footer>
+      Todos os direitos Reservados
+    </footer>
+
+  </main>
+
+  <script src="js/alternarSecoes.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/moedasDisponiveis.js"></script>
+
+</body>
+</html>
